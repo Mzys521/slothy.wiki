@@ -117,7 +117,7 @@ To mitigate this, a natural first step is to apply a nonlinear compression to hi
 Introduce the natural logarithm:
 
 $$
-\operatorname{sat}(f_i)=\ln(f_i)
+\mathrm{sat}(f_i)=\ln(f_i)
 $$
 
 which requires:
@@ -160,7 +160,7 @@ Further refinement is therefore required.
 Consider a square-root form:
 
 $$
-\operatorname{sat}(f_i)=\sqrt{\frac{f_i}{f_i+f_{\min}}}
+\mathrm{sat}(f_i)=\sqrt{\frac{f_i}{f_i+f_{\min}}}
 $$
 
 With $f_{\min}>0$ and $f_i\geq0$, this function has the following properties:
@@ -195,7 +195,7 @@ A better approach is therefore to replace $f_{\min}$ with an independent adjusta
 The final choice is the rational saturation function:
 
 $$
-\operatorname{sat}(f_i)=\frac{f_i}{f_i+c}
+\mathrm{sat}(f_i)=\frac{f_i}{f_i+c}
 $$
 
 where:
@@ -211,13 +211,13 @@ Here $c$ is the half-saturation constant, which controls how fast the frequency 
 Taking the first derivative:
 
 $$
-\operatorname{sat}'(f_i)=\frac{c}{(f_i+c)^2}
+\mathrm{sat}'(f_i)=\frac{c}{(f_i+c)^2}
 $$
 
 Since $c>0$:
 
 $$
-\operatorname{sat}'(f_i)>0
+\mathrm{sat}'(f_i)>0
 $$
 
 which proves that the function increases monotonically with frequency.
@@ -227,13 +227,13 @@ which proves that the function increases monotonically with frequency.
 Taking the second derivative:
 
 $$
-\operatorname{sat}''(f_i)=-\frac{2c}{(f_i+c)^3}
+\mathrm{sat}''(f_i)=-\frac{2c}{(f_i+c)^3}
 $$
 
 Since:
 
 $$
-\operatorname{sat}''(f_i)<0
+\mathrm{sat}''(f_i)<0
 $$
 
 the function exhibits diminishing marginal increments.
@@ -255,7 +255,7 @@ The frequency weight therefore has a fixed upper bound and will not grow indefin
 When $f_i=c$:
 
 $$
-\operatorname{sat}(c)=\frac{c}{c+c}=\frac12
+\mathrm{sat}(c)=\frac{c}{c+c}=\frac12
 $$
 
 So $c$ directly determines the occurrence frequency required for the function to reach a weight of 0.5.
@@ -277,7 +277,7 @@ Compared with the two previous transforms, the rational saturation function's ma
 If the saturation function is again substituted into Min-Max normalization:
 
 $$
-w_i=\frac{\operatorname{sat}(f_i)-\operatorname{sat}(f_{\min})}{\operatorname{sat}(f_{\max})-\operatorname{sat}(f_{\min})}
+w_i=\frac{\mathrm{sat}(f_i)-\mathrm{sat}(f_{\min})}{\mathrm{sat}(f_{\max})-\mathrm{sat}(f_{\min})}
 $$
 
 then even though the function has been nonlinearly compressed, the final weight still depends on the global maximum and minimum frequencies.
@@ -293,7 +293,7 @@ It was therefore decided to drop the additional Min-Max normalization entirely.
 The rational saturation function is used directly as the memory's frequency weight:
 
 $$
-w_i^{(\mathrm{freq})}=\operatorname{sat}(f_i)=\frac{f_i}{f_i+c}
+w_i^{(\mathrm{freq})}=\mathrm{sat}(f_i)=\frac{f_i}{f_i+c}
 $$
 
 Subject to:
@@ -393,7 +393,7 @@ The time dimension therefore needs to be introduced into the memory weight model
 One preliminary idea is to build the weight from both frequency and time:
 
 $$
-w_i=\alpha\operatorname{sat}(f_i)+\beta T(\Delta t_i)
+w_i=\alpha\mathrm{sat}(f_i)+\beta T(\Delta t_i)
 $$
 
 where:

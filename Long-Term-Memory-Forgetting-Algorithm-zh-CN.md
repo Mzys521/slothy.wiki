@@ -117,7 +117,7 @@ Min-Max 归一化依赖整个记忆集合中的最大值和最小值。
 引入自然对数函数：
 
 $$
-\operatorname{sat}(f_i)=\ln(f_i)
+\mathrm{sat}(f_i)=\ln(f_i)
 $$
 
 其中要求：
@@ -160,7 +160,7 @@ $$
 考虑引入平方根形式：
 
 $$
-\operatorname{sat}(f_i)=\sqrt{\frac{f_i}{f_i+f_{\min}}}
+\mathrm{sat}(f_i)=\sqrt{\frac{f_i}{f_i+f_{\min}}}
 $$
 
 当 $f_{\min}>0$ 且 $f_i\geq0$ 时，该函数具有以下性质：
@@ -195,7 +195,7 @@ $f_{\min}$ 会随着记忆集合发生变化，使函数的压缩程度受到全
 最终选择采用有理饱和函数（Rational Saturation Function）：
 
 $$
-\operatorname{sat}(f_i)=\frac{f_i}{f_i+c}
+\mathrm{sat}(f_i)=\frac{f_i}{f_i+c}
 $$
 
 其中：
@@ -211,13 +211,13 @@ $c$ 为半饱和常数（Half-Saturation Constant），用于控制频率权重�
 对函数求一阶导数：
 
 $$
-\operatorname{sat}'(f_i)=\frac{c}{(f_i+c)^2}
+\mathrm{sat}'(f_i)=\frac{c}{(f_i+c)^2}
 $$
 
 由于 $c>0$，所以：
 
 $$
-\operatorname{sat}'(f_i)>0
+\mathrm{sat}'(f_i)>0
 $$
 
 证明该函数随频率增加而单调递增。
@@ -227,13 +227,13 @@ $$
 继续求二阶导数：
 
 $$
-\operatorname{sat}''(f_i)=-\frac{2c}{(f_i+c)^3}
+\mathrm{sat}''(f_i)=-\frac{2c}{(f_i+c)^3}
 $$
 
 由于：
 
 $$
-\operatorname{sat}''(f_i)<0
+\mathrm{sat}''(f_i)<0
 $$
 
 说明函数具有边际增量递减的性质。
@@ -255,7 +255,7 @@ $$
 当 $f_i=c$ 时：
 
 $$
-\operatorname{sat}(c)=\frac{c}{c+c}=\frac12
+\mathrm{sat}(c)=\frac{c}{c+c}=\frac12
 $$
 
 因此，$c$ 直接决定函数达到 0.5 权重时所需的出现频率。
@@ -277,7 +277,7 @@ $$
 如果将饱和函数继续代入 Min-Max 归一化公式：
 
 $$
-w_i=\frac{\operatorname{sat}(f_i)-\operatorname{sat}(f_{\min})}{\operatorname{sat}(f_{\max})-\operatorname{sat}(f_{\min})}
+w_i=\frac{\mathrm{sat}(f_i)-\mathrm{sat}(f_{\min})}{\mathrm{sat}(f_{\max})-\mathrm{sat}(f_{\min})}
 $$
 
 虽然函数经过非线性压缩，但最终权重仍然受到全局最大频率和最小频率的影响。
@@ -293,7 +293,7 @@ $$
 直接将有理饱和函数作为记忆的频率权重：
 
 $$
-w_i^{(\mathrm{freq})}=\operatorname{sat}(f_i)=\frac{f_i}{f_i+c}
+w_i^{(\mathrm{freq})}=\mathrm{sat}(f_i)=\frac{f_i}{f_i+c}
 $$
 
 约束条件：
@@ -393,7 +393,7 @@ $$
 初步考虑通过频率与时间共同构建权重：
 
 $$
-w_i=\alpha\operatorname{sat}(f_i)+\beta T(\Delta t_i)
+w_i=\alpha\mathrm{sat}(f_i)+\beta T(\Delta t_i)
 $$
 
 其中：
